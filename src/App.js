@@ -7,7 +7,7 @@ function App() {
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
         <p>
-          課題1（変更1）
+          課題1（変更2）
         </p>
         <a
           className="App-link"
