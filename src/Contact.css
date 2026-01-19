@@ -1,0 +1,53 @@
+.form-wrapper {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5rem;
+}
+h1 {
+    margin-bottom: 2.5rem;
+}
+.form-item {
+    width: 100%;
+    margin-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+label {
+    width: 240px;
+}
+input,
+textarea {
+    width: calc( 100% - 240px );
+    padding: .8rem;
+    border: 1px solid #ccc;
+    border-radius: .5rem;
+}
+textarea {
+    min-height: 200px;
+    resize: vertical;
+}
+
+.button-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.button-wrapper button {
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+.button-submit {
+    background-color: #000;
+    color: #FFF;
+}
+.button-clear {
+    background-color: #ccc;
+    color: #000;
+}
