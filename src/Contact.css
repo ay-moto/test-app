@@ -4,27 +4,36 @@
     margin: 0 auto;
     padding: 2.5rem;
 }
+
 h1 {
     margin-bottom: 2.5rem;
 }
+
 .form-item {
     width: 100%;
     margin-bottom: 40px;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
 }
+
 label {
-    width: 240px;
+    width: 200px;
 }
-input,
-textarea {
-    width: calc( 100% - 240px );
+
+.input-field {
+    width: calc(100% - 200px);
+}
+
+.input-field input,
+.input-field textarea {
+    width: 100%;
     padding: .8rem;
     border: 1px solid #ccc;
     border-radius: .5rem;
 }
+
 textarea {
     min-height: 200px;
     resize: vertical;
@@ -43,11 +52,18 @@ textarea {
     font-weight: bold;
     cursor: pointer;
 }
+
 .button-submit {
     background-color: #000;
     color: #FFF;
 }
+
 .button-clear {
     background-color: #ccc;
     color: #000;
+}
+
+.error-message {
+    font-size: 0.8rem;
+    color: #e3122c;
 }

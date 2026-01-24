@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import './PostDetail.css'
 import { API_BASE_URL } from './constants' // htmlとして処理
 
@@ -41,14 +41,17 @@ export const PostDetail = () => {
               ))}
             </div>
           </div>
-          <div className="post-detail-title">{post.title}</div>
+          <div className="post-detail-title">{post.title}</div>         
           
           {/* htmlとして処理 */}
           <div
             className="post-body"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
+
+          <div className="mt40"><Link to ="/" className="link-top">記事一覧へ戻る</Link></div>
         </div>
+        
       </div>
     </div>
   )
