@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { API_BASE_URL } from './constants'
 import './Contact.css'
 
 export default function Contact() {
@@ -9,6 +10,14 @@ export default function Contact() {
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleClear = () => {
+    setName("");
+    setEmail("");
+    setMessage("");
+
+    setErrors([]);
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -37,20 +46,25 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      alert('送信しました');
-      handleClear();
+      const response = await fetch(`${API_BASE_URL}/contacts`, {
+
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email, message }),
+      });
+
+      if (response.ok) {
+        alert("送信しました");
+        handleClear();
+      }
+    } catch (error) {
+      console.error("エラーが発生しました", error);
     } finally {
       setIsSubmitting(false);
     }
   };
-
-  const handleClear = () => {
-    setName("");
-    setEmail("");
-    setMessage("");
-
-    setErrors([]);
-  }
 
   return (
     <div className="form-wrapper">
